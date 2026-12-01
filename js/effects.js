@@ -167,6 +167,98 @@ function toggleSnow() {
   applySnowState();
 }
 
+const CHRISTMAS_THEME_MUSIC_KEY = 'christmasMusicFirstPlayedOnTheme';
+let christmasMusicGestureBound = false;
+
+function updateMusicButtonUI(isPlaying) {
+  const btn = document.getElementById('music-toggle-btn');
+  const playIcon = document.getElementById('music-play-icon');
+  const pauseIcon = document.getElementById('music-pause-icon');
+
+  if (btn) {
+    btn.classList.toggle('is-active', isPlaying);
+    btn.setAttribute('aria-pressed', String(isPlaying));
+  }
+  if (playIcon) {
+    playIcon.style.display = isPlaying ? 'none' : 'inline';
+  }
+  if (pauseIcon) {
+    pauseIcon.style.display = isPlaying ? 'inline' : 'none';
+  }
+}
+
+function removeChristmasMusicGestureListeners() {
+  if (!christmasMusicGestureBound) return;
+  document.removeEventListener('pointerdown', handleChristmasMusicFirstGesture);
+  document.removeEventListener('keydown', handleChristmasMusicFirstGesture);
+  christmasMusicGestureBound = false;
+}
+
+function playChristmasMusicNow() {
+  const audio = document.getElementById('christmas-music');
+  if (!audio) return;
+
+  audio.volume = 0.35;
+  audio.play().then(() => {
+    localStorage.setItem(CHRISTMAS_THEME_MUSIC_KEY, 'true');
+    removeChristmasMusicGestureListeners();
+    updateMusicButtonUI(true);
+  }).catch(() => {
+    // Si el navegador bloquea el inicio en ese momento, esperamos al siguiente gesto
+    if (!christmasMusicGestureBound) {
+      christmasMusicGestureBound = true;
+      document.addEventListener('pointerdown', handleChristmasMusicFirstGesture, { passive: true });
+      document.addEventListener('keydown', handleChristmasMusicFirstGesture, { passive: true });
+    }
+  });
+}
+
+function handleChristmasMusicFirstGesture(event) {
+  const clickedMusicBtn = event && event.target && event.target.closest('#music-toggle-btn');
+  removeChristmasMusicGestureListeners();
+  if (clickedMusicBtn) return;
+
+  if (localStorage.getItem(CHRISTMAS_THEME_MUSIC_KEY) === 'true') return;
+
+  const audio = document.getElementById('christmas-music');
+  if (!audio || !audio.paused) {
+    localStorage.setItem(CHRISTMAS_THEME_MUSIC_KEY, 'true');
+    return;
+  }
+
+  audio.volume = 0.35;
+  audio.play().then(() => {
+    localStorage.setItem(CHRISTMAS_THEME_MUSIC_KEY, 'true');
+    updateMusicButtonUI(true);
+  }).catch(() => {});
+}
+
+function triggerChristmasMusicFirstTimeOnTheme() {
+  if (localStorage.getItem(CHRISTMAS_THEME_MUSIC_KEY) === 'true') return;
+  playChristmasMusicNow();
+}
+
+function toggleChristmasMusic() {
+  const audio = document.getElementById('christmas-music');
+  if (!audio) return;
+
+  removeChristmasMusicGestureListeners();
+  localStorage.setItem(CHRISTMAS_THEME_MUSIC_KEY, 'true');
+
+  if (audio.paused) {
+    audio.volume = 0.35;
+    audio.play().then(() => {
+      updateMusicButtonUI(true);
+    }).catch((err) => {
+      console.warn('No se pudo reproducir el audio navideño:', err);
+      updateMusicButtonUI(false);
+    });
+  } else {
+    audio.pause();
+    updateMusicButtonUI(false);
+  }
+}
+
 function applyThemeClass(themeName) {
   document.body.classList.remove('dark-mode', 'cappuccino-mode', 'christmas-mode');
   if (themeName === 'light') {
@@ -189,6 +281,10 @@ function toggleTheme() {
 
   applyThemeClass(nextTheme);
   localStorage.setItem('theme', nextTheme);
+
+  if (nextTheme === 'christmas') {
+    triggerChristmasMusicFirstTimeOnTheme();
+  }
 
   if (snowEnabled) {
     snowSystem.resize();

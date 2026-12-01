@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>NTE | Calculadora de Afinidad v1.3.9</title>
+  <title>NTE | Calculadora de Afinidad v1.4.0</title>
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
       <div class="sidebar-top-content">
         <div class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center;">
           <h1 class="sidebar-title">
-            Calculadora <span class="version-tag">v1.3.9</span>
+            Calculadora <span class="version-tag">v1.4.0</span>
           </h1>
           <button class="sidebar-toggle-btn" id="toggleSidebarBtn" title="Contraer / Expandir barra lateral">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
@@ -78,8 +78,25 @@
           <svg class="tree-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 6.5 9.5H10l-4 6.5h4.5l-3.5 5h10l-3.5-5H18l-4-6.5h3.5L12 2Z"></path><line x1="12" y1="21" x2="12" y2="23"></line></svg>
         </button>
         <button type="button" class="top-action-btn snow-toggle-btn is-active" onclick="toggleSnow()" title="Activar / Desactivar nieve de diciembre" id="snow-toggle-btn" aria-pressed="true">
-          <span class="snow-btn-icon" aria-hidden="true">❄</span>
+          <svg class="snow-btn-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="m20 16-4-4 4-4"></path>
+            <path d="m4 8 4 4-4 4"></path>
+            <path d="m16 4-4 4-4-4"></path>
+            <path d="m8 20 4-4 4 4"></path>
+          </svg>
         </button>
+        <button type="button" class="top-action-btn" onclick="toggleChristmasMusic()" title="Reproducir / Pausar música navideña" id="music-toggle-btn" aria-pressed="false">
+          <svg id="music-play-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="music-pause-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        <audio id="christmas-music" src="imagenes/navidad.mp3" loop preload="none"></audio>
       </div>
     </nav>
 
@@ -726,7 +743,7 @@
   </div>
 
   <div class="footer">
-    Calculadora de Afinidad v1.3.9 • Desarrollo en beta 
+    Calculadora de Afinidad v1.4.0 • Desarrollo en beta 
   </div>
 
   <script src="js/app.js"></script>
@@ -736,6 +753,5 @@
   <script src="js/tab-general.js"></script>
   <script src="js/tab-calculadora-reportes.js"></script>
   <script src="js/tab-simulador.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

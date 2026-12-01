@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-mode">
-
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div id="christmas-garland" aria-hidden="true"></div>
   <div id="image-modal" onclick="closeModal()">
     <img id="modal-img" alt="Zoom">
   </div>
@@ -42,6 +43,10 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             <span data-i18n="tabCalcular">Calcular Afinidad</span>
           </button>
+          <button class="nav-sidebar-btn" onclick="switchTab('tab-reporte-v2', this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span data-i18n="tabReporteV2">Reporte V2</span>
+          </button>
           <button class="nav-sidebar-btn" onclick="switchTab('tab-simulador', this)">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 3 0 3 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-3 0-3"></path></svg>
             <span data-i18n="tabSimulador">Simulador</span> <span class="version-tag" style="font-size: 9px; padding: 1px 5px; margin-left: 6px; background-color: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">BETA</span>
@@ -58,7 +63,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <button class="top-action-btn" onclick="toggleLanguage()" title="Cambiar Idioma / Change Language" id="lang-btn">
+        <button type="button" class="top-action-btn" onclick="toggleLanguage()" title="Cambiar Idioma / Change Language" id="lang-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -66,10 +71,14 @@
           </svg>
           <span>EN</span>
         </button>
-        <button class="top-action-btn" onclick="toggleTheme()" title="Cambiar tema (Oscuro / Claro / Cappuccino)" id="theme-toggle-btn">
+        <button type="button" class="top-action-btn" onclick="toggleTheme()" title="Cambiar tema (Oscuro / Claro / Cappuccino / Navideño)" id="theme-toggle-btn">
           <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <svg class="coffee-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+          <svg class="tree-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 6.5 9.5H10l-4 6.5h4.5l-3.5 5h10l-3.5-5H18l-4-6.5h3.5L12 2Z"></path><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+        </button>
+        <button type="button" class="top-action-btn snow-toggle-btn is-active" onclick="toggleSnow()" title="Activar / Desactivar nieve de diciembre" id="snow-toggle-btn" aria-pressed="true">
+          <span class="snow-btn-icon" aria-hidden="true">❄</span>
         </button>
       </div>
     </nav>
@@ -104,16 +113,34 @@
               Consulta los regalos favoritos de cada personaje para planificar tus recursos. Los cálculos de esta pestaña están considerados para llevar la afinidad de nivel 1 al nivel 10.
             </p>
           </div>
-          <div class="zero-skill-container" id="zero-skill-tab1">
-            <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(1)" data-i18n="urbanSkill">Habilidad Urbana</button>
-            <div class="zero-buttons-group">
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 1)">1</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 2)">2</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 3)">3</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 4)">4</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 5)">5</button>
+
+          <div class="filter-popover-wrapper" id="filter-wrapper-tab1">
+            <button type="button" class="filter-trigger-btn" id="filter-btn-tab1" onclick="toggleFilterMenu(1, event)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <span class="filter-btn-label" data-i18n="filtersBtn">FILTROS</span>
+              <span class="filter-active-dot" id="filter-dot-tab1" style="display: none;"></span>
+            </button>
+            <div class="filter-popover-menu" id="filter-menu-tab1" onclick="event.stopPropagation()">
+              <div class="zero-skill-container filter-zero-inline" id="zero-skill-tab1">
+                <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(1)" data-i18n="urbanSkill">Habilidad Urbana</button>
+                <div class="zero-buttons-group">
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 1)">1</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 2)">2</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 3)">3</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 4)">4</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(1, 5)">5</button>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <div class="filter-elyms-row" onclick="toggleFilterElyms(1, event)" title="El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).">
+                <span id="filter-elyms-label-tab1" data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                <input type="checkbox" id="filter-elyms-tab1" onchange="onFilterElymsChange(1)" onclick="event.stopPropagation()">
+              </div>
             </div>
           </div>
+
           <hr class="header-divider" style="width: 100%;">
         </div>
 
@@ -173,16 +200,34 @@
               Calcula cuántos regalos, nubes y citas te tomará de acuerdo al nivel actual de afinidad ingresada.
             </p>
           </div>
-          <div class="zero-skill-container" id="zero-skill-tab2">
-            <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(2)" data-i18n="urbanSkill">Habilidad Urbana</button>
-            <div class="zero-buttons-group">
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 1)">1</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 2)">2</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 3)">3</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 4)">4</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 5)">5</button>
+
+          <div class="filter-popover-wrapper" id="filter-wrapper-tab2">
+            <button type="button" class="filter-trigger-btn" id="filter-btn-tab2" onclick="toggleFilterMenu(2, event)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <span class="filter-btn-label" data-i18n="filtersBtn">FILTROS</span>
+              <span class="filter-active-dot" id="filter-dot-tab2" style="display: none;"></span>
+            </button>
+            <div class="filter-popover-menu" id="filter-menu-tab2" onclick="event.stopPropagation()">
+              <div class="zero-skill-container filter-zero-inline" id="zero-skill-tab2">
+                <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(2)" data-i18n="urbanSkill">Habilidad Urbana</button>
+                <div class="zero-buttons-group">
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 1)">1</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 2)">2</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 3)">3</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 4)">4</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(2, 5)">5</button>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <div class="filter-elyms-row" onclick="toggleFilterElyms(2, event)" title="El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).">
+                <span id="filter-elyms-label-tab2" data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                <input type="checkbox" id="filter-elyms-tab2" onchange="onFilterElymsChange(2)" onclick="event.stopPropagation()">
+              </div>
             </div>
           </div>
+
           <hr class="header-divider" style="width: 100%;">
         </div>
 
@@ -249,7 +294,7 @@
                   <img src="https://lh3.googleusercontent.com/d/1C9x-jmc4PuFCqtxZh8xinbZj-oTKR6TX" alt="Carta">
                   <div class="sim-gift-info">
                     <span class="sim-gift-name" data-i18n="cartaEscritaMano">Carta escrita a mano</span>
-                    <span class="sim-gift-val" id="p2-carta-sublabel"><img src="https://lh3.googleusercontent.com/d/1Z9mfkUazDUY8z7LAoLsGal_JhGtrJL65" class="affinity-icon" alt="Affinity"> +2,000</span>
+                    <span class="sim-gift-val" id="p2-carta-sublabel">+2,000</span>
                   </div>
                   <div class="sim-gift-input-wrap" onclick="event.stopPropagation()">
                     <input type="number" id="p2-cartas-qty" value="0" min="0" oninput="recalculateTab2()">
@@ -260,7 +305,7 @@
                   <img src="https://lh3.googleusercontent.com/d/14PzrxqsRtv8vZU3cnme0eC2d40PinhVr" alt="Boleto">
                   <div class="sim-gift-info">
                     <span class="sim-gift-name" data-i18n="boletoCineFloe">Boleto del cine Floe</span>
-                    <span class="sim-gift-val" id="p2-boleto-sublabel"><img src="https://lh3.googleusercontent.com/d/1Z9mfkUazDUY8z7LAoLsGal_JhGtrJL65" class="affinity-icon" alt="Affinity"> +400</span>
+                    <span class="sim-gift-val" id="p2-boleto-sublabel">+400</span>
                   </div>
                   <div class="sim-gift-input-wrap" onclick="event.stopPropagation()">
                     <input type="number" id="p2-boletos-qty" value="0" min="0" oninput="recalculateTab2()">
@@ -278,7 +323,19 @@
               
               <!-- TARJETA 1 -->
               <div class="item-column">
-                <button class="save-btn-top" onclick="guardarEnReporte(1, event)" title="Añadir al reporte">+</button>
+                <div class="save-menu-wrapper">
+                  <button type="button" class="save-btn-top" onclick="toggleSaveReportMenu(1, event)" title="Añadir al reporte">+</button>
+                  <div class="save-report-popover" id="save-menu-1" onclick="event.stopPropagation()">
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(1, 'v1', event)">
+                      <span class="save-opt-badge v1">V1</span>
+                      <span data-i18n="optReporteV1">Reporte V1</span>
+                    </button>
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(1, 'v2', event)">
+                      <span class="save-opt-badge v2">V2</span>
+                      <span data-i18n="optReporteV2">Reporte V2</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="item-header" style="font-size:22px; color:#38bdf8;" id="p2-afi1-head"><img src="https://lh3.googleusercontent.com/d/1Z9mfkUazDUY8z7LAoLsGal_JhGtrJL65" class="affinity-icon" alt="Affinity"> 400</div>
                 <div class="item-img-placeholder" id="p2-itemimg-1-container" style="margin-top: 8px;">
                   <span data-i18n="icono">[ Icono ]</span>
@@ -290,8 +347,6 @@
                 <div class="metric-row"><span class="metric-label" data-i18n="precioUnidad">Precio por unidad</span><span class="metric-value" id="p2-cost1">0</span></div>
                 <div class="metric-row total-cost-row"><span class="metric-label" data-i18n="costoTotalFons">Costo total de Fons</span><span class="metric-value" id="p2-costototal1">0</span></div>
                 <div class="metric-row"><span class="metric-label" data-i18n="nubesUsar">Nubes a usar</span><span class="metric-value" id="p2-nubesusadas1">0</span></div>
-                
-                <!-- Fila de Regalos de Elyms añadida para Tarjeta 1 -->
                 <div class="metric-row" id="p2-elymsusados-row-1" style="display: none;"><span class="metric-label" data-i18n="elymsUsar">Regalos de Elyms</span><span class="metric-value" id="p2-elymsusados1">0</span></div>
 
                 <div id="p2-cita-wrapper-1"></div>
@@ -301,11 +356,10 @@
                   <input type="checkbox" id="p2-nube1" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
 
-                <!-- Bloque Elyms Tarjeta 1 -->
-                <div class="toggle-container-elyms" onclick="toggleCardCheckbox('p2-elyms1', event)">
+                <div class="toggle-container-elyms" id="p2-elyms-box-1" style="display: none;" onclick="toggleCardCheckbox('p2-elyms1', event)">
                   <div class="elyms-label-group">
-                    <span data-i18n="usarElyms">Regalo de Elyms</span>
-                    <span class="elyms-info-icon" onclick="event.stopPropagation()">?<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
+                    <span data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                    <span class="elyms-info-icon" onclick="event.stopPropagation()">!<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
                   </div>
                   <input type="checkbox" id="p2-elyms1" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
@@ -313,7 +367,19 @@
 
               <!-- TARJETA 2 -->
               <div class="item-column">
-                <button class="save-btn-top" onclick="guardarEnReporte(2, event)" title="Añadir al reporte">+</button>
+                <div class="save-menu-wrapper">
+                  <button type="button" class="save-btn-top" onclick="toggleSaveReportMenu(2, event)" title="Añadir al reporte">+</button>
+                  <div class="save-report-popover" id="save-menu-2" onclick="event.stopPropagation()">
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(2, 'v1', event)">
+                      <span class="save-opt-badge v1">V1</span>
+                      <span data-i18n="optReporteV1">Reporte V1</span>
+                    </button>
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(2, 'v2', event)">
+                      <span class="save-opt-badge v2">V2</span>
+                      <span data-i18n="optReporteV2">Reporte V2</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="item-header" style="font-size:22px; color:#38bdf8;" id="p2-afi2-head"><img src="https://lh3.googleusercontent.com/d/1Z9mfkUazDUY8z7LAoLsGal_JhGtrJL65" class="affinity-icon" alt="Affinity"> 200</div>
                 <div class="item-img-placeholder" id="p2-itemimg-2-container" style="margin-top: 8px;">
                   <span data-i18n="icono">[ Icono ]</span>
@@ -325,8 +391,6 @@
                 <div class="metric-row"><span class="metric-label" data-i18n="precioUnidad">Precio por unidad</span><span class="metric-value" id="p2-cost2">0</span></div>
                 <div class="metric-row total-cost-row"><span class="metric-label" data-i18n="costoTotalFons">Costo total de Fons</span><span class="metric-value" id="p2-costototal2">0</span></div>
                 <div class="metric-row"><span class="metric-label" data-i18n="nubesUsar">Nubes a usar</span><span class="metric-value" id="p2-nubesusadas2">0</span></div>
-                
-                <!-- Fila de Regalos de Elyms añadida para Tarjeta 2 -->
                 <div class="metric-row" id="p2-elymsusados-row-2" style="display: none;"><span class="metric-label" data-i18n="elymsUsar">Regalos de Elyms</span><span class="metric-value" id="p2-elymsusados2">0</span></div>
 
                 <div id="p2-cita-wrapper-2"></div>
@@ -336,11 +400,10 @@
                   <input type="checkbox" id="p2-nube2" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
 
-                <!-- Bloque Elyms Tarjeta 2 -->
-                <div class="toggle-container-elyms" onclick="toggleCardCheckbox('p2-elyms2', event)">
+                <div class="toggle-container-elyms" id="p2-elyms-box-2" style="display: none;" onclick="toggleCardCheckbox('p2-elyms2', event)">
                   <div class="elyms-label-group">
-                    <span data-i18n="usarElyms">Regalo de Elyms</span>
-                    <span class="elyms-info-icon" onclick="event.stopPropagation()">?<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
+                    <span data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                    <span class="elyms-info-icon" onclick="event.stopPropagation()">!<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
                   </div>
                   <input type="checkbox" id="p2-elyms2" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
@@ -348,7 +411,19 @@
 
               <!-- TARJETA 3 -->
               <div class="item-column">
-                <button class="save-btn-top" onclick="guardarEnReporte(3, event)" title="Añadir al reporte">+</button>
+                <div class="save-menu-wrapper">
+                  <button type="button" class="save-btn-top" onclick="toggleSaveReportMenu(3, event)" title="Añadir al reporte">+</button>
+                  <div class="save-report-popover" id="save-menu-3" onclick="event.stopPropagation()">
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(3, 'v1', event)">
+                      <span class="save-opt-badge v1">V1</span>
+                      <span data-i18n="optReporteV1">Reporte V1</span>
+                    </button>
+                    <button type="button" class="save-report-option" onclick="seleccionarTipoReporte(3, 'v2', event)">
+                      <span class="save-opt-badge v2">V2</span>
+                      <span data-i18n="optReporteV2">Reporte V2</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="item-header" style="font-size:22px; color:#38bdf8;" id="p2-afi3-head"><img src="https://lh3.googleusercontent.com/d/1Z9mfkUazDUY8z7LAoLsGal_JhGtrJL65" class="affinity-icon" alt="Affinity"> 100</div>
                 <div class="item-img-placeholder" id="p2-itemimg-3-container" style="margin-top: 8px;">
                   <span data-i18n="icono">[ Icono ]</span>
@@ -360,8 +435,6 @@
                 <div class="metric-row"><span class="metric-label" data-i18n="precioUnidad">Precio por unidad</span><span class="metric-value" id="p2-cost3">0</span></div>
                 <div class="metric-row total-cost-row"><span class="metric-label" data-i18n="costoTotalFons">Costo total de Fons</span><span class="metric-value" id="p2-costototal3">0</span></div>
                 <div class="metric-row"><span class="metric-label" data-i18n="nubesUsar">Nubes a usar</span><span class="metric-value" id="p2-nubesusadas3">0</span></div>
-                
-                <!-- Fila de Regalos de Elyms añadida para Tarjeta 3 -->
                 <div class="metric-row" id="p2-elymsusados-row-3" style="display: none;"><span class="metric-label" data-i18n="elymsUsar">Regalos de Elyms</span><span class="metric-value" id="p2-elymsusados3">0</span></div>
 
                 <div id="p2-cita-wrapper-3"></div>
@@ -371,11 +444,10 @@
                   <input type="checkbox" id="p2-nube3" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
 
-                <!-- Bloque Elyms Tarjeta 3 -->
-                <div class="toggle-container-elyms" onclick="toggleCardCheckbox('p2-elyms3', event)">
+                <div class="toggle-container-elyms" id="p2-elyms-box-3" style="display: none;" onclick="toggleCardCheckbox('p2-elyms3', event)">
                   <div class="elyms-label-group">
-                    <span data-i18n="usarElyms">Regalo de Elyms</span>
-                    <span class="elyms-info-icon" onclick="event.stopPropagation()">?<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
+                    <span data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                    <span class="elyms-info-icon" onclick="event.stopPropagation()">!<span class="elyms-tooltip" data-i18n="elymsTooltip">El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).</span></span>
                   </div>
                   <input type="checkbox" id="p2-elyms3" onchange="onTab2CheckboxChange()" onclick="event.stopPropagation()">
                 </div>
@@ -399,6 +471,29 @@
         </div>
       </div>
 
+      <!-- PESTAÑA V2: REPORTE V2 -->
+      <div id="tab-reporte-v2" class="tab-content">
+        <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h1 class="page-title" data-i18n="reporteV2Title">Reporte de Recursos V2</h1>
+            <p class="page-description" data-i18n="reporteV2Desc">
+              Resumen detallado de progreso y recursos necesarios, optimizado para exportación.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button type="button" class="top-action-btn" onclick="exportReporteV2ToPNG()" style="font-size: 12px; padding: 6px 12px; background: #f59e0b; color: #0f172a; border-color: #d97706;" data-i18n="exportarPng">📥 Descargar PNG</button>
+            <button type="button" class="top-action-btn" onclick="limpiarReporteV2()" style="font-size: 12px; padding: 6px 12px;" data-i18n="limpiarReporte">Limpiar Reporte</button>
+          </div>
+
+          <hr class="header-divider" style="width: 100%;">
+        </div>
+
+        <div id="reporte-v2-export-area" class="reporte-v2-export-area">
+          <div id="reporte-v2-container" class="reporte-v2-container"></div>
+        </div>
+      </div>
+
       <!-- PESTAÑA 3: SIMULADOR -->
       <div id="tab-simulador" class="tab-content">
         <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
@@ -408,16 +503,34 @@
               Simula la progresión de nivel de cualquier personaje de manera dinámica ajustando la cantidad de regalos a tu criterio.
             </p>
           </div>
-          <div class="zero-skill-container" id="zero-skill-tab3">
-            <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(3)" data-i18n="urbanSkill">Habilidad Urbana</button>
-            <div class="zero-buttons-group">
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 1)">1</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 2)">2</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 3)">3</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 4)">4</button>
-              <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 5)">5</button>
+
+          <div class="filter-popover-wrapper" id="filter-wrapper-tab3">
+            <button type="button" class="filter-trigger-btn" id="filter-btn-tab3" onclick="toggleFilterMenu(3, event)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <span class="filter-btn-label" data-i18n="filtersBtn">FILTROS</span>
+              <span class="filter-active-dot" id="filter-dot-tab3" style="display: none;"></span>
+            </button>
+            <div class="filter-popover-menu" id="filter-menu-tab3" onclick="event.stopPropagation()">
+              <div class="zero-skill-container filter-zero-inline" id="zero-skill-tab3">
+                <button type="button" class="zero-label-btn" onclick="toggleZeroSkillTab(3)" data-i18n="urbanSkill">Habilidad Urbana</button>
+                <div class="zero-buttons-group">
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 1)">1</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 2)">2</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 3)">3</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 4)">4</button>
+                  <button type="button" class="zero-num-btn" onclick="setZeroSkillLevel(3, 5)">5</button>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <div class="filter-elyms-row" onclick="toggleFilterElyms(3, event)" title="El regalo pasivo de Elyms otorga un máximo de 100 de afinidad a cualquier personaje (200 si es para ella misma).">
+                <span id="filter-elyms-label-tab3" data-i18n="usarElyms">¿Usar pasiva de Elyms?</span>
+                <input type="checkbox" id="filter-elyms-tab3" onchange="onFilterElymsChange(3)" onclick="event.stopPropagation()">
+              </div>
             </div>
           </div>
+
           <hr class="header-divider" style="width: 100%;">
         </div>
 
@@ -616,6 +729,13 @@
     Calculadora de Afinidad v1.3.9 • Desarrollo en beta 
   </div>
 
-  <script src="app.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/tab-inicio.js"></script>
+  <script src="js/tab-general.js"></script>
+  <script src="js/tab-calculadora-reportes.js"></script>
+  <script src="js/tab-simulador.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

@@ -320,7 +320,8 @@ function formatLocalDateString(parts, lang = 'es') {
   const dd = String(parts.day).padStart(2, '0');
   const mm = String(parts.month).padStart(2, '0');
   const yyyy = String(parts.year);
-  return lang === 'en' ? `${mm}/${dd}/${yyyy}` : `${dd}/${mm}/${yyyy}`;
+  const formatted = lang === 'en' ? `${mm}/${dd}/${yyyy}` : `${dd}/${mm}/${yyyy}`;
+  return formatted.replace(/\s+/g, '');
 }
 
 function addLocalDays(parts, daysToAdd) {

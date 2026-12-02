@@ -478,6 +478,12 @@ async function exportSingleReporteV2ToPNG(itemId, charName = 'reporte', orderNum
     el.style.display = 'none';
   });
 
+  const metricFills = card.querySelectorAll('.v2-metric-fill');
+  metricFills.forEach(fill => {
+    fill.dataset.prevTransition = fill.style.transition || '';
+    fill.style.transition = 'none';
+  });
+
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
   }
@@ -509,6 +515,10 @@ async function exportSingleReporteV2ToPNG(itemId, charName = 'reporte', orderNum
   } catch (err) {
     console.error("Error al exportar la tarjeta individual de Reporte V2:", err);
   } finally {
+    metricFills.forEach(fill => {
+      fill.style.transition = fill.dataset.prevTransition || '';
+      delete fill.dataset.prevTransition;
+    });
     actionControls.forEach(el => {
       el.style.display = el.dataset.prevDisplay || '';
       delete el.dataset.prevDisplay;

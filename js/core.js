@@ -85,7 +85,7 @@ const translations = {
     tabInicio: "Inicio",
     tabPersonajes: "General",
     tabCalcular: "Calcular Afinidad",
-    tabReporteV2: "Reporte V2",
+    tabReporteV2: "Reporte",
     tabSimulador: "Simulador",
     tabNews: "Noticias",
     tabAbout: "Acerca de",
@@ -167,7 +167,7 @@ const translations = {
     aboutWhatIsIt: "¿Qué es esto?",
     aboutDescText: "Esta es una web de utilidad independiente y de código abierto creada por un fan para simular la progresión de afinidad y cálculos de recursos de los personajes.",
     aboutDisclaimer: "Aviso: Este proyecto es creado por fans y no está afiliado con Neverness to Everness, Hotta Studio o Perfect World Games. Todo el arte y los recursos visuales pertenecen a sus respectivos dueños.",
-    reporteV2Title: "Reporte de Recursos V2",
+    reporteV2Title: "Reporte de Recursos",
     reporteV2Desc: "Resumen detallado de progreso y recursos necesarios, optimizado para exportación.",
     v2ProgresoActual: "Progreso Actual",
     v2Plazos: "2: Plazos",
@@ -184,13 +184,15 @@ const translations = {
     v2Disclaimer: "Nota: Los cálculos están basados en 3 regalos por día por personaje.",
     v2DownloadSingleTitle: "Descargar este reporte en PNG",
     optReporteV1: "Reporte V1",
-    optReporteV2: "Reporte V2"
+    optReporteV2: "Reporte V2",
+    badgeNew: "NUEVO",
+    brandSubtitle: "Calculadora de Afinidad",
   },
   en: {
     tabInicio: "Home",
     tabPersonajes: "General",
     tabCalcular: "Affinity Calculator",
-    tabReporteV2: "Report V2",
+    tabReporteV2: "Report",
     tabSimulador: "Simulator",
     tabNews: "News",
     tabAbout: "About",
@@ -272,7 +274,7 @@ const translations = {
     aboutWhatIsIt: "What is this?",
     aboutDescText: "This is an independent, open-source utility website created by a fan to simulate affinity progression and resource calculations for characters.",
     aboutDisclaimer: "Disclaimer: This project is fan-made and is not affiliated with Neverness to Everness, Hotta Studio, or Perfect World Games. All art and visual assets belong to their respective owners.",
-    reporteV2Title: "Resources Report V2",
+    reporteV2Title: "Resources Report",
     reporteV2Desc: "Detailed summary of progress and required resources, optimized for export.",
     v2ProgresoActual: "Current Progress",
     v2Plazos: "2: Timeline",
@@ -289,7 +291,9 @@ const translations = {
     v2Disclaimer: "Note: Calculations are based on 3 gifts per day per character.",
     v2DownloadSingleTitle: "Download this report as PNG",
     optReporteV1: "Report V1",
-    optReporteV2: "Report V2"
+    optReporteV2: "Report V2",
+    badgeNew: "NEW",
+    brandSubtitle: "Affection Calculator",
   }
 };
 
